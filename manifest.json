@@ -1,0 +1,12 @@
+{
+  "name": "core",
+  "displayName": "基础插件",
+  "version": "0.2.0",
+  "description": "YukiBot 基础指令：在线测试、指令帮助、会话信息。",
+  "endpoint": "https://yukibot-plugins.im-a.gay/core",
+  "commands": [
+    { "name": "ping", "description": "测试机器人是否在线", "usage": "/ping" },
+    { "name": "help", "description": "查看可用指令", "usage": "/help" },
+    { "name": "sid", "description": "查看你的 OpenID 与当前会话", "usage": "/sid" }
+  ]
+}
