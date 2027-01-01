@@ -1,7 +1,7 @@
 /** YukiBot 基础插件：/id 会话信息卡片 */
 
 function mentionOf(ctx) {
-  return `<@${ctx.userId}>`
+  return `<qqbot-at-user id="${ctx.userId}" />`
 }
 
 function block(title, lines) {
