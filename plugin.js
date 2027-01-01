@@ -1,14 +1,23 @@
+/** YukiBot 基础插件：/id 会话信息卡片 */
+
+function mentionOf(ctx) {
+  return `<@${ctx.userId}>`
+}
+
+function block(title, lines) {
+  return `∣ **${title}**\n${lines.join('\n')}`
+}
+
 export default {
   commands: {
-    ping: () => 'pong！YukiBot 已在线。',
-    help: (ctx) => {
-      const commands = Array.isArray(ctx.commands) ? ctx.commands : []
-      const lines = commands.map((c) => `/${c.name} — ${c.description || ''}${c.usage ? `（${c.usage}）` : ''}`)
-      return ['YukiBot 可用指令：', ...lines].join('\n')
+    id: (ctx) => {
+      const sections = [block('用户信息', [`OpenID : ${ctx.userId}`])]
+      if (ctx.scene === 'group') {
+        sections.push(block('当前群聊', [`OpenID : ${ctx.targetId}`]))
+      } else {
+        sections.push(block('当前场景', ['私聊']))
+      }
+      return `${mentionOf(ctx)}\n\n***\n\n${sections.join('\n\n***\n\n')}`
     },
-    sid: (ctx) =>
-      ctx.scene === 'group'
-        ? `你的 OpenID：${ctx.userId}\n当前群：${ctx.targetId}`
-        : `你的 OpenID：${ctx.userId}\n当前场景：私聊`,
   },
 }
