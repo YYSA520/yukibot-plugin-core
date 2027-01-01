@@ -1,10 +1,14 @@
 {
   "name": "core",
   "displayName": "基础插件",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "YukiBot 基础指令：会话信息卡片。",
   "entry": "plugin.js",
   "commands": [
-    { "name": "id", "description": "查看 OpenID 与当前会话", "usage": "/id" }
+    {
+      "name": "id",
+      "description": "查看 OpenID 与当前会话",
+      "usage": "/id"
+    }
   ]
 }
